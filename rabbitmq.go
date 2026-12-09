@@ -3,8 +3,7 @@ package rabbitmq
 import (
 	"context"
 	"encoding/json"
-	"errors"
-	"math"
+	"fmt"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -29,16 +28,16 @@ func dialWithRetry(addr string, cfg ReconnectConfig) (*amqp.Connection, error) {
 	var conn *amqp.Connection
 	var err error
 	delay := cfg.InitialDelay
-	for i := 0; i < cfg.MaxRetries; i++ {
+	for range cfg.MaxRetries {
 		conn, err = amqp.Dial(addr)
 		if err == nil {
 			return conn, nil
 		}
 		time.Sleep(delay)
 		// Exponential backoff with cap
-		delay = time.Duration(math.Min(float64(cfg.MaxDelay), float64(delay)*2))
+		delay = min(cfg.MaxDelay, delay*2)
 	}
-	return nil, errors.New("failed to connect to RabbitMQ after retries: " + err.Error())
+	return nil, fmt.Errorf("failed to connect to RabbitMQ after retries: %w", err)
 }
 
 /*
