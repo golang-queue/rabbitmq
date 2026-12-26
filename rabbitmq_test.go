@@ -253,8 +253,7 @@ func TestGoroutineLeak(t *testing.T) {
 	time.Sleep(200 * time.Millisecond)
 	q.Shutdown()
 	q.Wait()
-	//nolint:forbidigo // intentional diagnostic output for this goroutine-leak check
-	fmt.Println("number of goroutines:", runtime.NumGoroutine())
+	t.Log("number of goroutines:", runtime.NumGoroutine())
 }
 
 func TestGoroutinePanic(t *testing.T) {
