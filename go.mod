@@ -4,7 +4,7 @@ go 1.26.10
 
 require (
 	github.com/golang-queue/queue v0.6.2
-	github.com/rabbitmq/amqp091-go v1.16.0
+	github.com/rabbitmq/amqp091-go v1.17.0
 	github.com/stretchr/testify v1.12.1
 	github.com/testcontainers/testcontainers-go v0.45.0
 	go.uber.org/goleak v1.3.0
